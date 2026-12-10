@@ -10,12 +10,12 @@ function backgroundSwapper() {
         "/media/ui/bg/aurora.webp",
         "/media/ui/bg/aurora.webp",
         "/media/ui/bg/wakerang.webp",
-        "/media/ui/bg/wakerang.webp",
-        "/media/ui/bg/gelthelte.webp",
-        "/media/ui/bg/gelthelte.webp",
         "/media/ui/bg/gelthelte.webp",
         "/media/ui/bg/sunset.webp",
-        "/media/ui/bg/handholding.webp"
+        "/media/ui/bg/handholding.webp",
+        "/media/ui/bg/keris.webp",
+        "/media/ui/bg/keris.webp",
+        "/media/ui/bg/keris.webp"
     ];
     document.body.style.backgroundImage = "url(" + images[Math.floor(Math.random() * images.length)] + ")";
 }
@@ -51,59 +51,6 @@ const quotes = [
         author: "Leucean"
     }
 ];
-document.addEventListener("DOMContentLoaded", () => {
-    const quotec = document.getElementById("quotecontainer");
-    const quoteText = document.getElementById("quoteText");
-    const quoteAuthor = document.getElementById("quoteAuthor");
-
-    const DISPLAY_DURATION = 15000;
-
-    // Helper: pick a random quote
-    function pickQuote() {
-        return quotes[Math.floor(Math.random() * quotes.length)];
-    }
-
-    // Helper: wait for animation to finish
-    function waitAnimationEnd(element) {
-        return new Promise((a) => {
-            element.addEventListener("animationend", a, { once: true });
-        });
-    }
-
-    // Show a quote with fade-in
-    async function showQuote() {
-        const q = pickQuote();
-        quoteText.textContent = `"${q.text}"`;
-        quoteAuthor.textContent = `~ ${q.author}`;
-
-        quotec.classList.remove("animate__fadeOutRight");
-        quotec.classList.add("animate__fadeInLeft");
-
-        await waitAnimationEnd(quotec);
-    }
-
-    // Fade out current quote
-    async function hideQuote() {
-        quotec.classList.remove("animate__fadeInLeft");
-        quotec.classList.add("animate__fadeOutRight");
-
-        await waitAnimationEnd(quotec);
-        quotec.classList.remove("animate__fadeOutRight");
-    }
-
-    // Main loop
-    async function changeQuotes() {
-        while (true) {
-            await showQuote();
-            await new Promise((res) => setTimeout(res, DISPLAY_DURATION));
-            await hideQuote();
-        }
-    }
-
-    // Start the cycle
-    changeQuotes();
-});
-
 function iconSwitcher() {
     var images2 = [
         "/media/gallery/art/leu-leowolf-icon2.webp",
